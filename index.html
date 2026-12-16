@@ -1,0 +1,3065 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Safari">
+<meta name="theme-color" content="#1c140c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Safari Strichliste</title>
+<style>
+:root{
+  --bg:#1c140c; --card:#2a1f14; --card2:#33261a; --line:#45341f;
+  --sand:#f3e3c3; --muted:#b59f7c; --gold:#f2b544; --sun:#e8742c; --green:#8fbf5a; --red:#d9574a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--sand);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{
+  position:relative;overflow:hidden;
+  padding:calc(18px + env(safe-area-inset-top)) 18px 16px;
+  background:linear-gradient(180deg,#f6a53b 0%,#e8742c 38%,#8c3b1e 72%,var(--bg) 100%);
+}
+.sun{position:absolute;width:150px;height:150px;border-radius:50%;right:-30px;top:calc(10px + env(safe-area-inset-top));
+  background:radial-gradient(circle,#ffe08a 0%,#ffc55c 55%,rgba(255,197,92,0) 70%);opacity:.9}
+.acacia{position:absolute;left:0;right:0;bottom:0;height:44px;opacity:.95;pointer-events:none}
+h1{position:relative;margin:0;font-size:26px;letter-spacing:.3px;color:#2a1206;font-weight:800}
+.sub{position:relative;color:#3b1a08;font-size:13px;font-weight:600;margin-top:2px}
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px}
+.stat{background:rgba(28,20,12,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:9px 10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.bar{position:relative;height:6px;background:rgba(0,0,0,.35);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--sun));transition:width .5s}
+
+.big5{display:flex;justify-content:space-between;gap:6px;padding:14px 16px 4px}
+.b5{flex:1;text-align:center;padding:8px 0 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);filter:grayscale(1);opacity:.45;transition:all .3s}
+.b5.on{filter:none;opacity:1;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 4px 18px rgba(242,181,68,.25)}
+.b5 .e{font-size:26px}
+.b5 .n{font-size:10px;color:var(--muted);margin-top:2px}
+.b5title{padding:12px 18px 0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:flex;justify-content:space-between}
+.b5title b{color:var(--gold)}
+
+.park{display:flex;gap:6px;padding:12px 16px 0}
+.park button{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+button.pill{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--sand);border-radius:999px;padding:7px 13px;font:600 13px inherit;font-family:inherit}
+button.pill.on{background:var(--sand);color:#2a1206;border-color:var(--sand)}
+.tools{display:flex;gap:8px;padding:8px 16px}
+.tools input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--sand);border-radius:12px;padding:9px 12px;font:15px inherit;font-family:inherit}
+.tools select{background:var(--card);border:1px solid var(--line);color:var(--sand);border-radius:12px;padding:0 8px;font:14px inherit;font-family:inherit}
+
+.grid{padding:4px 12px 12px}
+.card{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:9px 8px;user-select:none;-webkit-user-select:none;min-height:52px}
+.card:first-child{border-radius:12px 12px 0 0}.card:last-child{border-radius:0 0 12px 12px;border-bottom:0}
+.card:active{background:var(--card2)}
+.card.seen{background:#3a2a17}
+.card .e{font-size:24px;width:30px;text-align:center;filter:grayscale(.85) brightness(.8)}
+.card.seen .e{filter:none}
+.card .nm{flex:1;min-width:0}
+.card .de{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .en{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .first{color:var(--green)}
+.card .pts{font-size:10.5px;font-weight:700;color:#2a1206;background:var(--muted);border-radius:999px;padding:1px 6px}
+.card .pts.r3{background:#c9b48a}.card .pts.r5{background:var(--gold)}.card .pts.r10{background:linear-gradient(90deg,#ffd36b,#ff8a3d)}
+.card .cnt{font-size:20px;font-weight:800;color:var(--gold);min-width:26px;text-align:right}
+.card:not(.seen) .cnt{color:#6b5a44}
+.card .minus{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:18px;line-height:1;visibility:hidden}
+.card.seen .minus{visibility:visible}
+.card .foto{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:17px;padding:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:20px 14px calc(20px + env(safe-area-inset-bottom))}
+.modal.hide{display:none}
+.modal img{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#000;min-height:180px}
+.modal .mt{margin-top:12px;font-size:20px;font-weight:800}
+.modal .ms{color:var(--muted);font-size:14px;margin-top:2px}
+.modal .mb{display:flex;gap:8px;margin-top:14px}
+.modal .mb button,.modal .mb a{flex:1;text-align:center;border-radius:12px;padding:12px;font:700 15px inherit;font-family:inherit;text-decoration:none}
+.modal .seen1{background:var(--gold);color:#2a1206;border:0}
+.modal .close{background:var(--card);color:var(--sand);border:1px solid var(--line)}
+.modal .wiki{display:block;margin-top:10px;color:var(--muted);font-size:13px;text-align:center}
+.pop{position:absolute;right:70px;top:10px;font-weight:800;color:var(--gold);font-size:22px;pointer-events:none;animation:pop .8s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.log{padding:6px 16px 20px}
+.log h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+.li{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.li .e{font-size:22px}.li .t{margin-left:auto;font-size:12px;color:var(--muted);text-align:right}
+.li.neg{opacity:.5}
+.li .new{font-size:10px;font-weight:800;color:#2a1206;background:var(--green);padding:1px 6px;border-radius:6px;margin-left:6px}
+
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(28,20,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:600 11px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .i{font-size:22px}
+nav button.on{color:var(--gold)}
+.sync{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:3px 10px;border-radius:999px;z-index:5;display:none}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));background:linear-gradient(90deg,#f2b544,#e8742c);color:#2a1206;font-weight:800;border-radius:16px;padding:14px 16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(150%);opacity:0;transition:all .35s;z-index:9}
+.toast.show{transform:none;opacity:1}
+.toast small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:8;pointer-events:none;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.add{margin:4px 16px 20px;display:flex;gap:8px}
+.add input{flex:1;min-width:0;background:var(--card);border:1px dashed var(--line);color:var(--sand);border-radius:12px;padding:10px 12px;font:15px inherit;font-family:inherit}
+.add button{background:var(--sand);color:#2a1206;border:0;border-radius:12px;padding:0 14px;font-weight:700;font-family:inherit}
+.lock{padding:60px 24px;text-align:center;color:var(--muted)}
+.hide{display:none!important}
+.legend{padding:0 16px 10px;font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="sync" id="sync"></div>
+<header>
+  <div class="sun"></div>
+  <h1>Safari Strichliste</h1>
+  <div class="sub">Kenia · Masai Mara &amp; Amboseli · Dezember 2026</div>
+  <svg class="acacia" viewBox="0 0 400 70" preserveAspectRatio="none">
+    <path fill="#1c140c" d="M0 58 Q100 50 200 56 T400 52 V70 H0Z"/>
+    <g fill="#1c140c">
+      <rect x="62" y="22" width="3" height="36"/><ellipse cx="64" cy="22" rx="34" ry="7"/><ellipse cx="54" cy="17" rx="18" ry="5"/>
+      <rect x="318" y="30" width="2.5" height="26"/><ellipse cx="319" cy="30" rx="24" ry="5"/>
+      <path d="M190 55 l3-9 2 0 1-6 3 0 1 4 6 0 2 11z"/>
+      <rect x="229" y="34" width="2" height="18"/><path d="M226 38 q4-14 10-12 l-2 3 z"/><rect x="236" y="44" width="16" height="7" rx="3"/><rect x="238" y="50" width="2" height="7"/><rect x="249" y="50" width="2" height="7"/>
+    </g>
+  </svg>
+  <div class="stats">
+    <div class="stat"><b id="sArten">0</b><span>Arten</span></div>
+    <div class="stat"><b id="sPunkte">0</b><span>Punkte</span></div>
+    <div class="stat"><b id="sTiere">0</b><span>Sichtungen</span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main id="lock" class="lock hide">🔒 Bitte den Link mit Schlüssel öffnen.</main>
+
+<section id="vList">
+  <div class="b5title"><span>Big Five</span><b id="b5c">0/5</b></div>
+  <div class="big5" id="big5"></div>
+  <div class="park" id="park"></div>
+  <div class="chips" id="cats"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Suchen: deutsch, englisch, Swahili, „Antilope“ …" autocomplete="off">
+    <select id="filter">
+      <option value="all">Alle</option>
+      <option value="open">Noch offen</option>
+      <option value="seen">Gesehen</option>
+      <option value="here">Typisch hier</option>
+    </select>
+  </div>
+  <div class="legend">Zeile antippen = +1 · 📷 = Foto · Punkte nach Seltenheit: 1 häufig · 3 mittel · 5 selten · 10 Glücksfall</div>
+  <div class="grid" id="grid"></div>
+  <div class="add"><input id="newName" placeholder="Anderes Tier hinzufügen …"><button id="addBtn">+ Neu</button></div>
+</section>
+
+<section id="vLog" class="log hide"></section>
+
+<nav>
+  <button class="on" data-v="vList"><span class="i">🦓</span>Tiere</button>
+  <button data-v="vLog"><span class="i">📜</span>Tagebuch</button>
+</nav>
+<div class="modal hide" id="modal">
+  <img id="mImg" alt="">
+  <div class="mt" id="mTitle"></div>
+  <div class="ms" id="mSub"></div>
+  <div class="mb"><button class="seen1" id="mSeen">✓ Gesehen +1</button><button class="close" id="mClose">Schließen</button></div>
+  <a class="wiki" id="mWiki" target="_blank" rel="noopener">Mehr über das Tier (Wikipedia, englisch)</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BASE = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+const qs = new URLSearchParams(location.search);
+if (qs.get('k')) { localStorage.setItem('safari_key', qs.get('k')); history.replaceState(null,'',location.pathname); }
+const KEY = localStorage.getItem('safari_key') || '';
+
+const CATS = [
+  ['all','Alle'],['big5','Big Five'],['raub','Raubtiere'],['huf','Huftiere & Co'],
+  ['prim','Affen'],['klein','Kleinsäuger'],['rept','Reptilien'],['vogel','Vögel'],['sonst','Insekten & Co'],['eigene','Eigene']
+];
+const PARKS = [['Masai Mara','M'],['Amboseli','A'],['Nairobi','N']];
+const INLINE_SPECIES = [
+{
+"id": "loewe",
+"de": "Löwe",
+"en": "Lion",
+"emoji": "🦁",
+"cat": "big5",
+"pts": 3,
+"big5": true,
+"wo": "B",
+"kw": "simba katze cat grosskatze big cat"
+},
+{
+"id": "leopard",
+"de": "Leopard",
+"en": "Leopard",
+"emoji": "🐆",
+"cat": "big5",
+"pts": 10,
+"big5": true,
+"wo": "M",
+"kw": "chui katze cat grosskatze big cat"
+},
+{
+"id": "elefant",
+"de": "Elefant",
+"en": "Elephant",
+"emoji": "🐘",
+"cat": "big5",
+"pts": 1,
+"big5": true,
+"wo": "B",
+"kw": "tembo ndovu"
+},
+{
+"id": "bueffel",
+"de": "Kaffernbüffel",
+"en": "Cape buffalo",
+"emoji": "🐃",
+"cat": "big5",
+"pts": 1,
+"big5": true,
+"wo": "B",
+"kw": "nyati mbogo rind cattle buffalo"
+},
+{
+"id": "nashorn",
+"de": "Spitzmaulnashorn",
+"en": "Black rhino",
+"emoji": "🦏",
+"cat": "big5",
+"pts": 10,
+"big5": true,
+"wo": "M",
+"kw": "kifaru faru rhinoceros rhino nashorn"
+},
+{
+"id": "gepard",
+"de": "Gepard",
+"en": "Cheetah",
+"emoji": "🐆",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "duma raubtier predator katze cat grosskatze big cat"
+},
+{
+"id": "hyaene",
+"de": "Tüpfelhyäne",
+"en": "Spotted hyena",
+"emoji": "🐺",
+"cat": "raub",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "fisi raubtier predator hund"
+},
+{
+"id": "schakal",
+"de": "Schabrackenschakal",
+"en": "Black-backed jackal",
+"emoji": "🦊",
+"cat": "raub",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "mbweha raubtier predator hund dog fuchs"
+},
+{
+"id": "loeffelhund",
+"de": "Löffelhund",
+"en": "Bat-eared fox",
+"emoji": "🦊",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "mbweha masikio raubtier predator fuchs fox hund dog"
+},
+{
+"id": "serval",
+"de": "Serval",
+"en": "Serval",
+"emoji": "🐈",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "mondo raubtier predator katze cat wildkatze"
+},
+{
+"id": "karakal",
+"de": "Karakal",
+"en": "Caracal",
+"emoji": "🐈",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "simba mangu raubtier predator katze cat luchs lynx"
+},
+{
+"id": "wildhund",
+"de": "Afrikanischer Wildhund",
+"en": "African wild dog",
+"emoji": "🐕",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "mbwa mwitu raubtier predator hund dog painted wolf"
+},
+{
+"id": "honigdachs",
+"de": "Honigdachs",
+"en": "Honey badger",
+"emoji": "🦡",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "nyegere raubtier predator dachs badger"
+},
+{
+"id": "mungo",
+"de": "Zebramanguste",
+"en": "Banded mongoose",
+"emoji": "🦦",
+"cat": "raub",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "nguchiro raubtier predator manguste mongoose erdmannchen meerkat suricate"
+},
+{
+"id": "ginsterkatze",
+"de": "Ginsterkatze",
+"en": "Genet",
+"emoji": "🐈‍⬛",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "kanu raubtier predator katze cat"
+},
+{
+"id": "wildkatze",
+"de": "Afrikanische Wildkatze",
+"en": "African wildcat",
+"emoji": "🐈",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "katze cat paka pori"
+},
+{
+"id": "zibetkatze",
+"de": "Afrikanische Zibetkatze",
+"en": "African civet",
+"emoji": "🐈‍⬛",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "katze cat fungo schleichkatze"
+},
+{
+"id": "streifenschakal",
+"de": "Streifenschakal",
+"en": "Side-striped jackal",
+"emoji": "🦊",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "hund dog mbweha"
+},
+{
+"id": "goldwolf",
+"de": "Afrikanischer Goldwolf",
+"en": "African golden wolf",
+"emoji": "🐺",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "schakal jackal golden jackal hund dog mbweha"
+},
+{
+"id": "erdwolf",
+"de": "Erdwolf",
+"en": "Aardwolf",
+"emoji": "🐺",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "hyane hyena fisi"
+},
+{
+"id": "streifenhyaene",
+"de": "Streifenhyäne",
+"en": "Striped hyena",
+"emoji": "🐺",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "hyane hyena fisi"
+},
+{
+"id": "zwergmanguste",
+"de": "Zwergmanguste",
+"en": "Dwarf mongoose",
+"emoji": "🦦",
+"cat": "raub",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "manguste mongoose nguchiro erdmannchen meerkat suricate"
+},
+{
+"id": "schlankmanguste",
+"de": "Schlankmanguste",
+"en": "Slender mongoose",
+"emoji": "🦦",
+"cat": "raub",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "manguste mongoose nguchiro erdmannchen meerkat suricate"
+},
+{
+"id": "weissschwanzmanguste",
+"de": "Weißschwanzmanguste",
+"en": "White-tailed mongoose",
+"emoji": "🦦",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "manguste mongoose nguchiro erdmannchen meerkat suricate"
+},
+{
+"id": "sumpfmanguste",
+"de": "Sumpfmanguste",
+"en": "Marsh mongoose",
+"emoji": "🦦",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "manguste mongoose nguchiro erdmannchen meerkat suricate"
+},
+{
+"id": "zorilla",
+"de": "Zorilla",
+"en": "Striped polecat",
+"emoji": "🦨",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "stinktier skunk iltis marder"
+},
+{
+"id": "otter",
+"de": "Fleckenhalsotter",
+"en": "Spotted-necked otter",
+"emoji": "🦦",
+"cat": "raub",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "otter fischotter"
+},
+{
+"id": "giraffe",
+"de": "Massai-Giraffe",
+"en": "Masai giraffe",
+"emoji": "🦒",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "twiga giraffe giraffe"
+},
+{
+"id": "zebra",
+"de": "Steppenzebra",
+"en": "Plains zebra",
+"emoji": "🦓",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "punda milia zebra pferd horse"
+},
+{
+"id": "gnu",
+"de": "Streifengnu (Mara)",
+"en": "Serengeti white-bearded wildebeest",
+"emoji": "🐂",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "nyumbu gnu antilope antelope"
+},
+{
+"id": "flusspferd",
+"de": "Flusspferd",
+"en": "Hippo",
+"emoji": "🦛",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "kiboko nilpferd hippopotamus nilpferd"
+},
+{
+"id": "warzenschwein",
+"de": "Warzenschwein",
+"en": "Warthog",
+"emoji": "🐗",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "ngiri schwein pig pumba"
+},
+{
+"id": "thomson",
+"de": "Thomson-Gazelle",
+"en": "Thomson's gazelle",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "swala tomi gazelle antilope antelope bock buck tommy"
+},
+{
+"id": "grant",
+"de": "Grant-Gazelle",
+"en": "Grant's gazelle",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "swala granti gazelle antilope antelope bock buck"
+},
+{
+"id": "impala",
+"de": "Impala",
+"en": "Impala",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "swala pala gazelle antilope antelope bock buck"
+},
+{
+"id": "topi",
+"de": "Topi",
+"en": "Topi",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "M",
+"kw": "nyamera antilope antelope bock buck"
+},
+{
+"id": "kuhantilope",
+"de": "Kongoni (Kuhantilope)",
+"en": "Coke's hartebeest",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "kongoni antilope antelope bock buck hartebeest hartebeest"
+},
+{
+"id": "eland",
+"de": "Elenantilope",
+"en": "Eland",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "pofu antilope antelope bock buck"
+},
+{
+"id": "wasserbock",
+"de": "Ellipsen-Wasserbock",
+"en": "Common waterbuck",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "kuro antilope antelope bock buck"
+},
+{
+"id": "riedbock",
+"de": "Riedbock",
+"en": "Bohor reedbuck",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "tohe antilope antelope bock buck"
+},
+{
+"id": "dikdik",
+"de": "Kirk-Dikdik",
+"en": "Kirk's dik-dik",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "dikidiki digidigi antilope antelope bock buck"
+},
+{
+"id": "gerenuk",
+"de": "Giraffengazelle",
+"en": "Gerenuk",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "A",
+"kw": "swala twiga gazelle antilope antelope bock buck"
+},
+{
+"id": "oribi",
+"de": "Oribi",
+"en": "Oribi",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "taya antilope antelope bock buck"
+},
+{
+"id": "ducker",
+"de": "Kronenducker",
+"en": "Common duiker",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "nsya antilope antelope bock buck"
+},
+{
+"id": "klippspringer",
+"de": "Klippspringer",
+"en": "Klipspringer",
+"emoji": "🐐",
+"cat": "huf",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "mbuzi mawe antilope antelope bock buck"
+},
+{
+"id": "buschbock",
+"de": "Buschbock",
+"en": "Bushbuck",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "pongo antilope antelope bock buck"
+},
+{
+"id": "roan",
+"de": "Pferdeantilope",
+"en": "Roan antelope",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "korongo antilope antelope bock buck"
+},
+{
+"id": "grevyzebra",
+"de": "Grevyzebra",
+"en": "Grévy's zebra",
+"emoji": "🦓",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "punda milia zebra pferd horse"
+},
+{
+"id": "netzgiraffe",
+"de": "Netzgiraffe",
+"en": "Reticulated giraffe",
+"emoji": "🦒",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "twiga giraffe"
+},
+{
+"id": "rothschildgiraffe",
+"de": "Rothschild-Giraffe",
+"en": "Rothschild's giraffe",
+"emoji": "🦒",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "twiga giraffe"
+},
+{
+"id": "weissbartgnu",
+"de": "Östliches Weißbartgnu (Amboseli)",
+"en": "Eastern white-bearded wildebeest",
+"emoji": "🐂",
+"cat": "huf",
+"pts": 1,
+"big5": false,
+"wo": "A",
+"kw": "nyumbu gnu antilope antelope"
+},
+{
+"id": "oryx",
+"de": "Büschelohr-Oryx",
+"en": "Fringe-eared oryx",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "A",
+"kw": "choroa antilope antelope bock buck"
+},
+{
+"id": "beisaoryx",
+"de": "Beisa-Oryx",
+"en": "Beisa oryx",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "choroa antilope antelope bock buck"
+},
+{
+"id": "steinboeckchen",
+"de": "Steinböckchen",
+"en": "Steenbok",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "dondoo antilope antelope bock buck"
+},
+{
+"id": "kleinkudu",
+"de": "Kleiner Kudu",
+"en": "Lesser kudu",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "A",
+"kw": "tandala ndogo antilope antelope bock buck"
+},
+{
+"id": "grosskudu",
+"de": "Großer Kudu",
+"en": "Greater kudu",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "tandala mkubwa antilope antelope bock buck"
+},
+{
+"id": "rappenantilope",
+"de": "Rappenantilope",
+"en": "Sable antelope",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "palahala antilope antelope bock buck"
+},
+{
+"id": "sitatunga",
+"de": "Sitatunga",
+"en": "Sitatunga",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "nzohe antilope antelope bock buck"
+},
+{
+"id": "bongo",
+"de": "Bongo",
+"en": "Bongo",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "bongo antilope antelope bock buck"
+},
+{
+"id": "hirola",
+"de": "Hirola",
+"en": "Hirola",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "hirola antilope antelope bock buck hunter's hartebeest"
+},
+{
+"id": "suni",
+"de": "Suni",
+"en": "Suni",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "paa antilope antelope bock buck"
+},
+{
+"id": "rotducker",
+"de": "Rotducker",
+"en": "Red duiker",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "funo antilope antelope bock buck"
+},
+{
+"id": "guentherdikdik",
+"de": "Günther-Dikdik",
+"en": "Günther's dik-dik",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "dikidiki antilope antelope bock buck"
+},
+{
+"id": "defassa",
+"de": "Defassa-Wasserbock",
+"en": "Defassa waterbuck",
+"emoji": "🦌",
+"cat": "huf",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "kuro antilope antelope bock buck"
+},
+{
+"id": "riesenwaldschwein",
+"de": "Riesenwaldschwein",
+"en": "Giant forest hog",
+"emoji": "🐗",
+"cat": "huf",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "nguruwe schwein pig"
+},
+{
+"id": "pavian",
+"de": "Anubispavian",
+"en": "Olive baboon",
+"emoji": "🐒",
+"cat": "prim",
+"pts": 1,
+"big5": false,
+"wo": "M",
+"kw": "nyani affe monkey primat primate ape affe baboon affe"
+},
+{
+"id": "gelbpavian",
+"de": "Gelber Babuin",
+"en": "Yellow baboon",
+"emoji": "🐒",
+"cat": "prim",
+"pts": 1,
+"big5": false,
+"wo": "A",
+"kw": "nyani affe monkey primat primate ape affe"
+},
+{
+"id": "meerkatze",
+"de": "Grüne Meerkatze",
+"en": "Vervet monkey",
+"emoji": "🐒",
+"cat": "prim",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "tumbili affe monkey primat primate ape"
+},
+{
+"id": "stummelaffe",
+"de": "Mantelaffe",
+"en": "Colobus monkey",
+"emoji": "🐒",
+"cat": "prim",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "mbega affe monkey primat primate ape"
+},
+{
+"id": "galago",
+"de": "Galago",
+"en": "Bushbaby",
+"emoji": "🐵",
+"cat": "prim",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "komba affe monkey primat primate ape buschbaby"
+},
+{
+"id": "diademmeerkatze",
+"de": "Diademmeerkatze",
+"en": "Sykes' monkey",
+"emoji": "🐒",
+"cat": "prim",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "affe monkey kima blue monkey"
+},
+{
+"id": "rotschwanzmeerkatze",
+"de": "Rotschwanzmeerkatze",
+"en": "Red-tailed monkey",
+"emoji": "🐒",
+"cat": "prim",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "affe monkey"
+},
+{
+"id": "klippschliefer",
+"de": "Klippschliefer",
+"en": "Rock hyrax",
+"emoji": "🐹",
+"cat": "klein",
+"pts": 1,
+"big5": false,
+"wo": "M",
+"kw": "pimbi dassie"
+},
+{
+"id": "hase",
+"de": "Afrikanischer Hase",
+"en": "Scrub hare",
+"emoji": "🐇",
+"cat": "klein",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "sungura hase rabbit kaninchen"
+},
+{
+"id": "springhase",
+"de": "Springhase",
+"en": "Springhare",
+"emoji": "🦘",
+"cat": "klein",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "kamendegere hase"
+},
+{
+"id": "stachelschwein",
+"de": "Stachelschwein",
+"en": "Crested porcupine",
+"emoji": "🦔",
+"cat": "klein",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "nungu"
+},
+{
+"id": "erdferkel",
+"de": "Erdferkel",
+"en": "Aardvark",
+"emoji": "🐽",
+"cat": "klein",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "muhanga"
+},
+{
+"id": "buschschliefer",
+"de": "Buschschliefer",
+"en": "Bush hyrax",
+"emoji": "🐹",
+"cat": "klein",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "schliefer hyrax pimbi"
+},
+{
+"id": "borstenhoernchen",
+"de": "Borstenhörnchen",
+"en": "Unstriped ground squirrel",
+"emoji": "🐿️",
+"cat": "klein",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "hornchen squirrel eichhornchen kidiri"
+},
+{
+"id": "buschhoernchen",
+"de": "Buschhörnchen",
+"en": "Bush squirrel",
+"emoji": "🐿️",
+"cat": "klein",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "hornchen squirrel eichhornchen kindi"
+},
+{
+"id": "elefantenspitzmaus",
+"de": "Rüsselspringer",
+"en": "Elephant shrew (sengi)",
+"emoji": "🐭",
+"cat": "klein",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "elefantenspitzmaus spitzmaus maus mouse"
+},
+{
+"id": "igel",
+"de": "Weißbauchigel",
+"en": "Four-toed hedgehog",
+"emoji": "🦔",
+"cat": "klein",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "igel hedgehog kalunguyeye"
+},
+{
+"id": "fledermaus",
+"de": "Fledermaus",
+"en": "Bat",
+"emoji": "🦇",
+"cat": "klein",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "bat flughund popo"
+},
+{
+"id": "flughund",
+"de": "Flughund",
+"en": "Fruit bat",
+"emoji": "🦇",
+"cat": "klein",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "fledermaus bat popo"
+},
+{
+"id": "schuppentier",
+"de": "Steppenschuppentier",
+"en": "Ground pangolin",
+"emoji": "🦔",
+"cat": "klein",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "pangolin kakakuona"
+},
+{
+"id": "maus",
+"de": "Maus oder Ratte",
+"en": "Mouse or rat",
+"emoji": "🐭",
+"cat": "klein",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "maus ratte rat panya"
+},
+{
+"id": "krokodil",
+"de": "Nilkrokodil",
+"en": "Nile crocodile",
+"emoji": "🐊",
+"cat": "rept",
+"pts": 1,
+"big5": false,
+"wo": "M",
+"kw": "mamba reptil reptile croc"
+},
+{
+"id": "waran",
+"de": "Nilwaran",
+"en": "Nile monitor",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "kenge reptil reptile echse eidechse lizard"
+},
+{
+"id": "mwanzaagame",
+"de": "Mwanza-Flachkopfagame (Spider-Man-Agame)",
+"en": "Mwanza flat-headed rock agama",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 1,
+"big5": false,
+"wo": "M",
+"kw": "agame echse eidechse lizard mjusi spiderman spider man pink lila rot blau felsen"
+},
+{
+"id": "agame",
+"de": "Siedleragame (Rotkopfagame)",
+"en": "Red-headed rock agama",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "mjusi reptil reptile echse eidechse lizard rotkopfagame regenbogenagame rot orange blau"
+},
+{
+"id": "schildkroete",
+"de": "Pantherschildkröte (Leopardenschildkröte)",
+"en": "Leopard tortoise",
+"emoji": "🐢",
+"cat": "rept",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "kobe reptil reptile turtle leopardenschildkrote leopard turtle schildkrote turtle"
+},
+{
+"id": "python",
+"de": "Felsenpython",
+"en": "Rock python",
+"emoji": "🐍",
+"cat": "rept",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "chatu reptil reptile schlange snake"
+},
+{
+"id": "pelomedusa",
+"de": "Starrbrust-Pelomedusenschildkröte",
+"en": "Helmeted terrapin",
+"emoji": "🐢",
+"cat": "rept",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "schildkrote turtle wasserschildkrote kobe"
+},
+{
+"id": "waldwaran",
+"de": "Steppenwaran",
+"en": "Savannah monitor",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "waran echse lizard kenge"
+},
+{
+"id": "chamaeleon",
+"de": "Chamäleon",
+"en": "Chameleon",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "echse lizard kinyonga"
+},
+{
+"id": "gecko",
+"de": "Gecko",
+"en": "Gecko",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "echse lizard mjusi kafiri"
+},
+{
+"id": "skink",
+"de": "Skink",
+"en": "Skink",
+"emoji": "🦎",
+"cat": "rept",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "echse lizard mjusi"
+},
+{
+"id": "mamba",
+"de": "Schwarze Mamba",
+"en": "Black mamba",
+"emoji": "🐍",
+"cat": "rept",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "schlange snake koboko"
+},
+{
+"id": "puffotter",
+"de": "Puffotter",
+"en": "Puff adder",
+"emoji": "🐍",
+"cat": "rept",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "schlange snake viper kifutu"
+},
+{
+"id": "speikobra",
+"de": "Speikobra",
+"en": "Spitting cobra",
+"emoji": "🐍",
+"cat": "rept",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "schlange snake kobra swila"
+},
+{
+"id": "boomslang",
+"de": "Boomslang",
+"en": "Boomslang",
+"emoji": "🐍",
+"cat": "rept",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "schlange snake baumschlange"
+},
+{
+"id": "schlange",
+"de": "Andere Schlange",
+"en": "Other snake",
+"emoji": "🐍",
+"cat": "rept",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "schlange snake nyoka"
+},
+{
+"id": "strauss",
+"de": "Massai-Strauß",
+"en": "Masai ostrich",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "mbuni vogel bird vogel strauss"
+},
+{
+"id": "sekretaer",
+"de": "Sekretär",
+"en": "Secretary bird",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "karani vogel bird greifvogel raptor"
+},
+{
+"id": "kronenkranich",
+"de": "Kronenkranich",
+"en": "Grey crowned crane",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "korongo vogel bird kranich crane"
+},
+{
+"id": "hornrabe",
+"de": "Kaffernhornrabe",
+"en": "Southern ground hornbill",
+"emoji": "🐦‍⬛",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "mumbi vogel bird nashornvogel hornbill"
+},
+{
+"id": "riesentrappe",
+"de": "Riesentrappe",
+"en": "Kori bustard",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird"
+},
+{
+"id": "gaukler",
+"de": "Gaukler",
+"en": "Bateleur",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "tai vogel bird adler eagle greifvogel raptor"
+},
+{
+"id": "schreiseeadler",
+"de": "Schreiseeadler",
+"en": "African fish eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "tai vogel bird adler eagle greifvogel raptor"
+},
+{
+"id": "kampfadler",
+"de": "Kampfadler",
+"en": "Martial eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "tai vogel bird adler eagle greifvogel raptor"
+},
+{
+"id": "steppenadler",
+"de": "Steppenadler",
+"en": "Steppe eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai zugvogel wintergast migrant"
+},
+{
+"id": "schreiadler",
+"de": "Schreiadler",
+"en": "Lesser spotted eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai zugvogel wintergast migrant"
+},
+{
+"id": "wahlbergadler",
+"de": "Wahlberg-Adler",
+"en": "Wahlberg's eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai"
+},
+{
+"id": "kronenadler",
+"de": "Kronenadler",
+"en": "Crowned eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 10,
+"big5": false,
+"wo": "M",
+"kw": "adler eagle greifvogel raptor tai"
+},
+{
+"id": "kaffernadler",
+"de": "Kaffernadler",
+"en": "Verreaux's eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai felsen"
+},
+{
+"id": "habichtsadler",
+"de": "Afrikanischer Habichtsadler",
+"en": "African hawk-eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai"
+},
+{
+"id": "brschlangenadler",
+"de": "Brauner Schlangenadler",
+"en": "Brown snake eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai schlangenadler"
+},
+{
+"id": "weissstorch",
+"de": "Weißstorch",
+"en": "White stork",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "storch stork zugvogel wintergast migrant europa"
+},
+{
+"id": "steppenweihe",
+"de": "Steppenweihe",
+"en": "Pallid harrier",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "weihe harrier greifvogel raptor zugvogel wintergast migrant"
+},
+{
+"id": "wiesenweihe",
+"de": "Wiesenweihe",
+"en": "Montagu's harrier",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "weihe harrier greifvogel raptor zugvogel wintergast migrant"
+},
+{
+"id": "rotelfalke",
+"de": "Rötelfalke",
+"en": "Lesser kestrel",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "falke falcon kestrel greifvogel raptor zugvogel wintergast migrant"
+},
+{
+"id": "turmfalke",
+"de": "Turmfalke",
+"en": "Common kestrel",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "falke falcon kestrel greifvogel raptor"
+},
+{
+"id": "blauracke",
+"de": "Blauracke",
+"en": "European roller",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "racke roller blau blitzblau zugvogel wintergast migrant europa"
+},
+{
+"id": "geier",
+"de": "Weißrückengeier",
+"en": "White-backed vulture",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "tai vogel bird greifvogel raptor"
+},
+{
+"id": "marabu",
+"de": "Marabu",
+"en": "Marabou stork",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "korongo vogel bird storch stork"
+},
+{
+"id": "flamingo",
+"de": "Flamingo",
+"en": "Flamingo",
+"emoji": "🦩",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "A",
+"kw": "heroe vogel bird"
+},
+{
+"id": "pelikan",
+"de": "Rosapelikan",
+"en": "Great white pelican",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "A",
+"kw": "vogel bird pelican"
+},
+{
+"id": "gabelracke",
+"de": "Gabelracke",
+"en": "Lilac-breasted roller",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird racke blau blitzblau blauer vogel"
+},
+{
+"id": "glanzstar",
+"de": "Dreifarbenglanzstar",
+"en": "Superb starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird star blau blitzblau blauer vogel"
+},
+{
+"id": "schmetterlingsfink",
+"de": "Schmetterlingsfink (Blauastrild)",
+"en": "Red-cheeked cordon-bleu",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "fink finch klein blau hellblau blitzblau blauer vogel"
+},
+{
+"id": "veilchenastrild",
+"de": "Veilchenastrild",
+"en": "Purple grenadier",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "astrild fink finch waxbill grenadier lila violett purpur blau zimt klein"
+},
+{
+"id": "blauohrglanzstar",
+"de": "Grünschwanz-Glanzstar",
+"en": "Greater blue-eared starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "star starling blau glanzend metallic blitzblau blauer vogel"
+},
+{
+"id": "langschwanzglanzstar",
+"de": "Langschwanz-Glanzstar",
+"en": "Rüppell's long-tailed starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "star starling glanzstar blau langer schwanz"
+},
+{
+"id": "hildebrandtstar",
+"de": "Hildebrandt-Glanzstar",
+"en": "Hildebrandt's starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "star starling glanzstar blau orange"
+},
+{
+"id": "koenigsglanzstar",
+"de": "Königsglanzstar",
+"en": "Golden-breasted starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "A",
+"kw": "star starling glanzstar blau gelb gold"
+},
+{
+"id": "amethystglanzstar",
+"de": "Amethystglanzstar",
+"en": "Violet-backed starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "star starling glanzstar lila violett"
+},
+{
+"id": "lappenstar",
+"de": "Lappenstar",
+"en": "Wattled starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "star starling glanzstar grau"
+},
+{
+"id": "rotschwingenstar",
+"de": "Rotschwingenstar",
+"en": "Red-winged starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "star starling glanzstar schwarz rot felsen"
+},
+{
+"id": "fischerstar",
+"de": "Fischerstar",
+"en": "Fischer's starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "A",
+"kw": "star starling glanzstar grau"
+},
+{
+"id": "borstenstar",
+"de": "Borstenkopfstar",
+"en": "Bristle-crowned starling",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "star starling glanzstar"
+},
+{
+"id": "senegalliest",
+"de": "Senegalliest",
+"en": "Woodland kingfisher",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "eisvogel kingfisher blau turkis blitzblau blauer vogel"
+},
+{
+"id": "perlhuhn",
+"de": "Helmperlhuhn",
+"en": "Helmeted guineafowl",
+"emoji": "🐓",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "kanga vogel bird huhn chicken"
+},
+{
+"id": "madenhacker",
+"de": "Madenhacker",
+"en": "Oxpecker",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird oxpecker"
+},
+{
+"id": "nilgans",
+"de": "Nilgans",
+"en": "Egyptian goose",
+"emoji": "🪿",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird gans goose ente duck"
+},
+{
+"id": "toko",
+"de": "Toko",
+"en": "Hornbill (small)",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird nashornvogel"
+},
+{
+"id": "eisvogel",
+"de": "Graufischer",
+"en": "Pied kingfisher",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird kingfisher"
+},
+{
+"id": "hammerkopf",
+"de": "Hammerkopf",
+"en": "Hamerkop",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "vogel bird storch"
+},
+{
+"id": "kuhreiher",
+"de": "Kuhreiher",
+"en": "Cattle egret",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron egret"
+},
+{
+"id": "schwarzkopfreiher",
+"de": "Schwarzkopfreiher",
+"en": "Black-headed heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron"
+},
+{
+"id": "goliathreiher",
+"de": "Goliathreiher",
+"en": "Goliath heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron"
+},
+{
+"id": "rallenreiher",
+"de": "Rallenreiher",
+"en": "Squacco heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron squacco beige braun weiss fluegel"
+},
+{
+"id": "graureiher",
+"de": "Graureiher",
+"en": "Grey heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron grau"
+},
+{
+"id": "purpurreiher",
+"de": "Purpurreiher",
+"en": "Purple heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron lila braun"
+},
+{
+"id": "silberreiher",
+"de": "Silberreiher",
+"en": "Great egret",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron egret weiss gross"
+},
+{
+"id": "mittelreiher",
+"de": "Mittelreiher",
+"en": "Intermediate egret",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron egret weiss"
+},
+{
+"id": "seidenreiher",
+"de": "Seidenreiher",
+"en": "Little egret",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron egret weiss klein gelbe fuesse"
+},
+{
+"id": "glockenreiher",
+"de": "Glockenreiher",
+"en": "Black heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron schwarz schirm"
+},
+{
+"id": "mangrovereiher",
+"de": "Mangrovereiher",
+"en": "Striated heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron green-backed klein grau"
+},
+{
+"id": "nachtreiher",
+"de": "Nachtreiher",
+"en": "Black-crowned night heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "reiher heron night nacht"
+},
+{
+"id": "rotbauchreiher",
+"de": "Rotbauchreiher",
+"en": "Rufous-bellied heron",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "reiher heron rotbraun"
+},
+{
+"id": "sattelstorch",
+"de": "Sattelstorch",
+"en": "Saddle-billed stork",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "storch stork"
+},
+{
+"id": "nimmersatt",
+"de": "Nimmersatt",
+"en": "Yellow-billed stork",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "storch stork"
+},
+{
+"id": "wollhalsstorch",
+"de": "Wollhalsstorch",
+"en": "Woolly-necked stork",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "storch stork"
+},
+{
+"id": "abdimstorch",
+"de": "Abdimstorch",
+"en": "Abdim's stork",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "storch stork"
+},
+{
+"id": "heiligeribis",
+"de": "Heiliger Ibis",
+"en": "Sacred ibis",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "ibis"
+},
+{
+"id": "hagedasch",
+"de": "Hagedasch",
+"en": "Hadada ibis",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "ibis hadada"
+},
+{
+"id": "sichler",
+"de": "Brauner Sichler",
+"en": "Glossy ibis",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "ibis glossy sichler braun glanzend grun metallic sumpf zugvogel wintergast"
+},
+{
+"id": "loeffler",
+"de": "Afrikanischer Löffler",
+"en": "African spoonbill",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "loffler spoonbill"
+},
+{
+"id": "kormoran",
+"de": "Weißbrustkormoran",
+"en": "Cormorant",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "kormoran cormorant"
+},
+{
+"id": "schlangenhalsvogel",
+"de": "Schlangenhalsvogel",
+"en": "African darter",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "darter"
+},
+{
+"id": "ohrengeier",
+"de": "Ohrengeier",
+"en": "Lappet-faced vulture",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "geier vulture tai"
+},
+{
+"id": "sperbergeier",
+"de": "Sperbergeier",
+"en": "Rüppell's vulture",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "geier vulture tai"
+},
+{
+"id": "kappengeier",
+"de": "Kappengeier",
+"en": "Hooded vulture",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "geier vulture tai"
+},
+{
+"id": "raubadler",
+"de": "Raubadler",
+"en": "Tawny eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai"
+},
+{
+"id": "schopfadler",
+"de": "Schopfadler",
+"en": "Long-crested eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 5,
+"big5": false,
+"wo": "M",
+"kw": "adler eagle greifvogel raptor tai"
+},
+{
+"id": "schlangenadler",
+"de": "Schwarzbrust-Schlangenadler",
+"en": "Black-chested snake eagle",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "adler eagle greifvogel raptor tai"
+},
+{
+"id": "augurbussard",
+"de": "Augurbussard",
+"en": "Augur buzzard",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "bussard buzzard greifvogel raptor"
+},
+{
+"id": "schwarzmilan",
+"de": "Schwarzmilan",
+"en": "Black kite",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "milan kite greifvogel raptor mwewe"
+},
+{
+"id": "gleitaar",
+"de": "Gleitaar",
+"en": "Black-winged kite",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "milan kite greifvogel raptor"
+},
+{
+"id": "singhabicht",
+"de": "Weißbürzel-Singhabicht",
+"en": "Pale chanting goshawk",
+"emoji": "🦅",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "habicht goshawk greifvogel raptor"
+},
+{
+"id": "milchuhu",
+"de": "Milchuhu",
+"en": "Verreaux's eagle-owl",
+"emoji": "🦉",
+"cat": "vogel",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "eule owl uhu bundi"
+},
+{
+"id": "perlkauz",
+"de": "Perlkauz",
+"en": "Pearl-spotted owlet",
+"emoji": "🦉",
+"cat": "vogel",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "eule owl kauz bundi"
+},
+{
+"id": "frankolin",
+"de": "Gelbkehlfrankolin",
+"en": "Yellow-necked spurfowl",
+"emoji": "🐓",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "frankolin spurfowl huhn chicken kwale"
+},
+{
+"id": "geierperlhuhn",
+"de": "Geierperlhuhn",
+"en": "Vulturine guineafowl",
+"emoji": "🐓",
+"cat": "vogel",
+"pts": 10,
+"big5": false,
+"wo": "K",
+"kw": "perlhuhn guineafowl kanga"
+},
+{
+"id": "schwarzbauchtrappe",
+"de": "Schwarzbauchtrappe",
+"en": "Black-bellied bustard",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "trappe bustard"
+},
+{
+"id": "kronenkiebitz",
+"de": "Kronenkiebitz",
+"en": "Crowned lapwing",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "kiebitz lapwing plover"
+},
+{
+"id": "waffenkiebitz",
+"de": "Waffenkiebitz",
+"en": "Blacksmith lapwing",
+"emoji": "🪶",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "kiebitz lapwing plover"
+},
+{
+"id": "sporngans",
+"de": "Sporngans",
+"en": "Spur-winged goose",
+"emoji": "🪿",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "gans goose ente duck"
+},
+{
+"id": "pfeifgans",
+"de": "Witwenpfeifgans",
+"en": "White-faced whistling duck",
+"emoji": "🦆",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "ente duck gans"
+},
+{
+"id": "laermvogel",
+"de": "Weißbauch-Lärmvogel",
+"en": "White-bellied go-away-bird",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "A",
+"kw": "turako go away bird lärmvogel"
+},
+{
+"id": "turako",
+"de": "Schalow-Turako",
+"en": "Schalow's turaco",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "turako turaco"
+},
+{
+"id": "rotschnabeltoko",
+"de": "Rotschnabeltoko",
+"en": "Red-billed hornbill",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "toko hornbill nashornvogel"
+},
+{
+"id": "bienenfresser",
+"de": "Zwergspint (Bienenfresser)",
+"en": "Bee-eater",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "bee eater spint"
+},
+{
+"id": "malachiteisvogel",
+"de": "Malachiteisvogel",
+"en": "Malachite kingfisher",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "eisvogel kingfisher blau blitzblau blauer vogel"
+},
+{
+"id": "wiedehopf",
+"de": "Wiedehopf (Afrika)",
+"en": "Hoopoe",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "hoopoe"
+},
+{
+"id": "baumhopf",
+"de": "Baumhopf",
+"en": "Green wood hoopoe",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "hopf hoopoe"
+},
+{
+"id": "mausvogel",
+"de": "Braunflügel-Mausvogel",
+"en": "Speckled mousebird",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "mausvogel mousebird"
+},
+{
+"id": "bartvogel",
+"de": "Bartvogel (d'Arnaud)",
+"en": "D'Arnaud's barbet",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "barbet specht schwarz weiss gelb rot gepunktet"
+},
+{
+"id": "nektarvogel",
+"de": "Nektarvogel",
+"en": "Sunbird",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "nektarvogel sunbird kolibri"
+},
+{
+"id": "webervogel",
+"de": "Webervogel",
+"en": "Weaver",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "weber weaver nest"
+},
+{
+"id": "weisskopfbueffelweber",
+"de": "Weißkopf-Büffelweber",
+"en": "White-headed buffalo weaver",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "weber weaver buffalo schwarz weiss rot specht"
+},
+{
+"id": "bueffelweber",
+"de": "Büffelweber",
+"en": "Red-billed buffalo weaver",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "weber weaver buffalo schwarz roter schnabel"
+},
+{
+"id": "witwenvogel",
+"de": "Hahnschweifwida",
+"en": "Long-tailed widowbird",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 3,
+"big5": false,
+"wo": "M",
+"kw": "witwe widowbird wida"
+},
+{
+"id": "taube",
+"de": "Taube",
+"en": "Dove or pigeon",
+"emoji": "🕊️",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "taube dove pigeon njiwa"
+},
+{
+"id": "papagei",
+"de": "Papagei",
+"en": "Parrot",
+"emoji": "🦜",
+"cat": "vogel",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "papagei parrot kasuku"
+},
+{
+"id": "schwalbe",
+"de": "Schwalbe",
+"en": "Swallow",
+"emoji": "🐦",
+"cat": "vogel",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "schwalbe swallow"
+},
+{
+"id": "frosch",
+"de": "Frosch oder Kröte",
+"en": "Frog or toad",
+"emoji": "🐸",
+"cat": "sonst",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "frosch krote frog toad chura amphibie"
+},
+{
+"id": "mistkaefer",
+"de": "Mistkäfer",
+"en": "Dung beetle",
+"emoji": "🪲",
+"cat": "sonst",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "kafer beetle insekt insect pillendreher"
+},
+{
+"id": "tausendfuessler",
+"de": "Riesentausendfüßler",
+"en": "Giant millipede",
+"emoji": "🐛",
+"cat": "sonst",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "tausendfussler millipede insekt"
+},
+{
+"id": "skorpion",
+"de": "Skorpion",
+"en": "Scorpion",
+"emoji": "🦂",
+"cat": "sonst",
+"pts": 10,
+"big5": false,
+"wo": "B",
+"kw": "scorpion nge"
+},
+{
+"id": "spinne",
+"de": "Spinne",
+"en": "Spider",
+"emoji": "🕷️",
+"cat": "sonst",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "spider buibui"
+},
+{
+"id": "schmetterling",
+"de": "Schmetterling",
+"en": "Butterfly",
+"emoji": "🦋",
+"cat": "sonst",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "butterfly falter kipepeo insekt"
+},
+{
+"id": "termiten",
+"de": "Termiten",
+"en": "Termites",
+"emoji": "🐜",
+"cat": "sonst",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "termite ameise ant mchwa"
+},
+{
+"id": "ameisen",
+"de": "Ameisen (Safari-Ameisen)",
+"en": "Siafu ants",
+"emoji": "🐜",
+"cat": "sonst",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "ameise ant siafu"
+},
+{
+"id": "tsetse",
+"de": "Tsetsefliege",
+"en": "Tsetse fly",
+"emoji": "🪰",
+"cat": "sonst",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "fliege fly insekt"
+},
+{
+"id": "gottesanbeterin",
+"de": "Gottesanbeterin",
+"en": "Praying mantis",
+"emoji": "🦗",
+"cat": "sonst",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "mantis insekt"
+},
+{
+"id": "heuschrecke",
+"de": "Heuschrecke",
+"en": "Grasshopper",
+"emoji": "🦗",
+"cat": "sonst",
+"pts": 1,
+"big5": false,
+"wo": "B",
+"kw": "grasshopper grille insekt panzi"
+},
+{
+"id": "schnecke",
+"de": "Afrikanische Riesenschnecke",
+"en": "Giant African snail",
+"emoji": "🐌",
+"cat": "sonst",
+"pts": 5,
+"big5": false,
+"wo": "B",
+"kw": "schnecke snail konokono"
+},
+{
+"id": "fisch",
+"de": "Fisch (Wels, Tilapia)",
+"en": "Fish",
+"emoji": "🐟",
+"cat": "sonst",
+"pts": 3,
+"big5": false,
+"wo": "B",
+"kw": "fisch fish samaki wels catfish"
+}
+];
+const CREDITS = {
+"loewe": "https://en.wikipedia.org/wiki/Lion",
+"leopard": "https://en.wikipedia.org/wiki/African_leopard",
+"elefant": "https://en.wikipedia.org/wiki/African_bush_elephant",
+"bueffel": "https://en.wikipedia.org/wiki/African_buffalo",
+"nashorn": "https://en.wikipedia.org/wiki/Black_rhinoceros",
+"gepard": "https://en.wikipedia.org/wiki/Cheetah",
+"hyaene": "https://en.wikipedia.org/wiki/Spotted_hyena",
+"schakal": "https://en.wikipedia.org/wiki/Black-backed_jackal",
+"loeffelhund": "https://en.wikipedia.org/wiki/Bat-eared_fox",
+"serval": "https://en.wikipedia.org/wiki/Serval",
+"karakal": "https://en.wikipedia.org/wiki/Caracal",
+"wildhund": "https://en.wikipedia.org/wiki/African_wild_dog",
+"honigdachs": "https://en.wikipedia.org/wiki/Honey_badger",
+"mungo": "https://en.wikipedia.org/wiki/Banded_mongoose",
+"ginsterkatze": "https://en.wikipedia.org/wiki/Genet_%28animal%29",
+"wildkatze": "https://en.wikipedia.org/wiki/African_wildcat",
+"zibetkatze": "https://en.wikipedia.org/wiki/African_civet",
+"streifenschakal": "https://en.wikipedia.org/wiki/Side-striped_jackal",
+"goldwolf": "https://en.wikipedia.org/wiki/African_wolf",
+"erdwolf": "https://en.wikipedia.org/wiki/Aardwolf",
+"streifenhyaene": "https://en.wikipedia.org/wiki/Striped_hyena",
+"zwergmanguste": "https://en.wikipedia.org/wiki/Common_dwarf_mongoose",
+"schlankmanguste": "https://en.wikipedia.org/wiki/Common_slender_mongoose",
+"weissschwanzmanguste": "https://en.wikipedia.org/wiki/White-tailed_mongoose",
+"sumpfmanguste": "https://en.wikipedia.org/wiki/Marsh_mongoose",
+"zorilla": "https://en.wikipedia.org/wiki/Striped_polecat",
+"otter": "https://en.wikipedia.org/wiki/Spotted-necked_otter",
+"giraffe": "https://en.wikipedia.org/wiki/Masai_giraffe",
+"zebra": "https://en.wikipedia.org/wiki/Plains_zebra",
+"gnu": "https://en.wikipedia.org/wiki/Blue_wildebeest",
+"flusspferd": "https://en.wikipedia.org/wiki/Hippopotamus",
+"warzenschwein": "https://en.wikipedia.org/wiki/Common_warthog",
+"thomson": "https://en.wikipedia.org/wiki/Thomson%27s_gazelle",
+"grant": "https://en.wikipedia.org/wiki/Grant%27s_gazelle",
+"impala": "https://en.wikipedia.org/wiki/Impala",
+"topi": "https://en.wikipedia.org/wiki/Topi",
+"kuhantilope": "https://en.wikipedia.org/wiki/Coke%27s_hartebeest",
+"eland": "https://en.wikipedia.org/wiki/Common_eland",
+"wasserbock": "https://en.wikipedia.org/wiki/Waterbuck",
+"riedbock": "https://en.wikipedia.org/wiki/Bohor_reedbuck",
+"dikdik": "https://en.wikipedia.org/wiki/Kirk%27s_dik-dik",
+"gerenuk": "https://en.wikipedia.org/wiki/Gerenuk",
+"oribi": "https://en.wikipedia.org/wiki/Oribi",
+"ducker": "https://en.wikipedia.org/wiki/Common_duiker",
+"klippspringer": "https://en.wikipedia.org/wiki/Klipspringer",
+"buschbock": "https://en.wikipedia.org/wiki/Harnessed_bushbuck",
+"roan": "https://en.wikipedia.org/wiki/Roan_antelope",
+"grevyzebra": "https://en.wikipedia.org/wiki/Gr%C3%A9vy%27s_zebra",
+"netzgiraffe": "https://en.wikipedia.org/wiki/Reticulated_giraffe",
+"rothschildgiraffe": "https://en.wikipedia.org/wiki/Rothschild%27s_giraffe",
+"weissbartgnu": "https://en.wikipedia.org/wiki/Blue_wildebeest",
+"oryx": "https://en.wikipedia.org/wiki/Fringe-eared_oryx",
+"beisaoryx": "https://en.wikipedia.org/wiki/East_African_oryx",
+"steinboeckchen": "https://en.wikipedia.org/wiki/Steenbok",
+"kleinkudu": "https://en.wikipedia.org/wiki/Lesser_kudu",
+"grosskudu": "https://en.wikipedia.org/wiki/Greater_kudu",
+"rappenantilope": "https://en.wikipedia.org/wiki/Sable_antelope",
+"sitatunga": "https://en.wikipedia.org/wiki/Sitatunga",
+"bongo": "https://en.wikipedia.org/wiki/Bongo_%28antelope%29",
+"hirola": "https://en.wikipedia.org/wiki/Hirola",
+"suni": "https://en.wikipedia.org/wiki/Suni",
+"rotducker": "https://en.wikipedia.org/wiki/Red_forest_duiker",
+"guentherdikdik": "https://en.wikipedia.org/wiki/G%C3%BCnther%27s_dik-dik",
+"defassa": "https://en.wikipedia.org/wiki/Waterbuck",
+"riesenwaldschwein": "https://en.wikipedia.org/wiki/Giant_forest_hog",
+"pavian": "https://en.wikipedia.org/wiki/Olive_baboon",
+"gelbpavian": "https://en.wikipedia.org/wiki/Yellow_baboon",
+"meerkatze": "https://en.wikipedia.org/wiki/Vervet_monkey",
+"stummelaffe": "https://en.wikipedia.org/wiki/Mantled_guereza",
+"galago": "https://en.wikipedia.org/wiki/Galago",
+"diademmeerkatze": "https://en.wikipedia.org/wiki/Blue_monkey",
+"rotschwanzmeerkatze": "https://en.wikipedia.org/wiki/Red-tailed_monkey",
+"klippschliefer": "https://en.wikipedia.org/wiki/Rock_hyrax",
+"hase": "https://en.wikipedia.org/wiki/African_savanna_hare",
+"springhase": "https://en.wikipedia.org/wiki/East_African_springhare",
+"stachelschwein": "https://en.wikipedia.org/wiki/Crested_porcupine",
+"erdferkel": "https://en.wikipedia.org/wiki/Aardvark",
+"buschschliefer": "https://en.wikipedia.org/wiki/Yellow-spotted_rock_hyrax",
+"borstenhoernchen": "https://en.wikipedia.org/wiki/Unstriped_ground_squirrel",
+"buschhoernchen": "https://en.wikipedia.org/wiki/Ochre_bush_squirrel",
+"elefantenspitzmaus": "https://en.wikipedia.org/wiki/Sengi",
+"igel": "https://en.wikipedia.org/wiki/Four-toed_hedgehog",
+"fledermaus": "https://en.wikipedia.org/wiki/Bat",
+"flughund": "https://en.wikipedia.org/wiki/Pteropodidae",
+"schuppentier": "https://en.wikipedia.org/wiki/Ground_pangolin",
+"maus": "https://en.wikipedia.org/wiki/Rodent",
+"krokodil": "https://en.wikipedia.org/wiki/Nile_crocodile",
+"waran": "https://en.wikipedia.org/wiki/Nile_monitor",
+"mwanzaagame": "https://en.wikipedia.org/wiki/Mwanza_flat-headed_rock_agama",
+"agame": "https://en.wikipedia.org/wiki/Agama_lionotus",
+"schildkroete": "https://en.wikipedia.org/wiki/Leopard_tortoise",
+"python": "https://en.wikipedia.org/wiki/Central_African_rock_python",
+"pelomedusa": "https://en.wikipedia.org/wiki/African_helmeted_turtle",
+"waldwaran": "https://en.wikipedia.org/wiki/Savannah_monitor",
+"chamaeleon": "https://en.wikipedia.org/wiki/Jackson%27s_chameleon",
+"gecko": "https://en.wikipedia.org/wiki/Gecko",
+"skink": "https://en.wikipedia.org/wiki/Skink",
+"mamba": "https://en.wikipedia.org/wiki/Black_mamba",
+"puffotter": "https://en.wikipedia.org/wiki/Puff_adder",
+"speikobra": "https://en.wikipedia.org/wiki/Black-necked_spitting_cobra",
+"boomslang": "https://en.wikipedia.org/wiki/Boomslang",
+"schlange": "https://en.wikipedia.org/wiki/Snake",
+"strauss": "https://en.wikipedia.org/wiki/Masai_ostrich",
+"sekretaer": "https://en.wikipedia.org/wiki/Secretarybird",
+"kronenkranich": "https://en.wikipedia.org/wiki/Grey_crowned_crane",
+"hornrabe": "https://en.wikipedia.org/wiki/Southern_ground_hornbill",
+"riesentrappe": "https://en.wikipedia.org/wiki/Kori_bustard",
+"gaukler": "https://en.wikipedia.org/wiki/Bateleur",
+"schreiseeadler": "https://en.wikipedia.org/wiki/African_fish_eagle",
+"kampfadler": "https://en.wikipedia.org/wiki/Martial_eagle",
+"steppenadler": "https://en.wikipedia.org/wiki/Steppe_eagle",
+"schreiadler": "https://en.wikipedia.org/wiki/Lesser_spotted_eagle",
+"wahlbergadler": "https://en.wikipedia.org/wiki/Wahlberg%27s_eagle",
+"kronenadler": "https://en.wikipedia.org/wiki/Crowned_eagle",
+"kaffernadler": "https://en.wikipedia.org/wiki/Verreaux%27s_eagle",
+"habichtsadler": "https://en.wikipedia.org/wiki/African_hawk-eagle",
+"brschlangenadler": "https://en.wikipedia.org/wiki/Brown_snake_eagle",
+"weissstorch": "https://en.wikipedia.org/wiki/White_stork",
+"steppenweihe": "https://en.wikipedia.org/wiki/Pallid_harrier",
+"wiesenweihe": "https://en.wikipedia.org/wiki/Montagu%27s_harrier",
+"rotelfalke": "https://en.wikipedia.org/wiki/Lesser_kestrel",
+"turmfalke": "https://en.wikipedia.org/wiki/Common_kestrel",
+"blauracke": "https://en.wikipedia.org/wiki/European_roller",
+"geier": "https://en.wikipedia.org/wiki/White-backed_vulture",
+"marabu": "https://en.wikipedia.org/wiki/Marabou_stork",
+"flamingo": "https://en.wikipedia.org/wiki/Lesser_flamingo",
+"pelikan": "https://en.wikipedia.org/wiki/Great_white_pelican",
+"gabelracke": "https://en.wikipedia.org/wiki/Lilac-breasted_roller",
+"glanzstar": "https://en.wikipedia.org/wiki/Superb_starling",
+"schmetterlingsfink": "https://en.wikipedia.org/wiki/Red-cheeked_cordon-bleu",
+"veilchenastrild": "https://en.wikipedia.org/wiki/Purple_grenadier",
+"blauohrglanzstar": "https://en.wikipedia.org/wiki/Greater_blue-eared_starling",
+"langschwanzglanzstar": "https://en.wikipedia.org/wiki/R%C3%BCppell%27s_starling",
+"hildebrandtstar": "https://en.wikipedia.org/wiki/Hildebrandt%27s_starling",
+"koenigsglanzstar": "https://en.wikipedia.org/wiki/Golden-breasted_starling",
+"amethystglanzstar": "https://en.wikipedia.org/wiki/Violet-backed_starling",
+"lappenstar": "https://en.wikipedia.org/wiki/Wattled_starling",
+"rotschwingenstar": "https://en.wikipedia.org/wiki/Red-winged_starling",
+"fischerstar": "https://en.wikipedia.org/wiki/Fischer%27s_starling",
+"borstenstar": "https://en.wikipedia.org/wiki/Bristle-crowned_starling",
+"senegalliest": "https://en.wikipedia.org/wiki/Woodland_kingfisher",
+"perlhuhn": "https://en.wikipedia.org/wiki/Helmeted_guinea_fowl",
+"madenhacker": "https://en.wikipedia.org/wiki/Red-billed_oxpecker",
+"nilgans": "https://en.wikipedia.org/wiki/Egyptian_goose",
+"toko": "https://en.wikipedia.org/wiki/Von_der_Decken%27s_hornbill",
+"eisvogel": "https://en.wikipedia.org/wiki/Pied_kingfisher",
+"hammerkopf": "https://en.wikipedia.org/wiki/Hamerkop",
+"kuhreiher": "https://en.wikipedia.org/wiki/Cattle_egret",
+"schwarzkopfreiher": "https://en.wikipedia.org/wiki/Black-headed_heron",
+"goliathreiher": "https://en.wikipedia.org/wiki/Goliath_heron",
+"rallenreiher": "https://en.wikipedia.org/wiki/Squacco_heron",
+"graureiher": "https://en.wikipedia.org/wiki/Grey_heron",
+"purpurreiher": "https://en.wikipedia.org/wiki/Purple_heron",
+"silberreiher": "https://en.wikipedia.org/wiki/Great_egret",
+"mittelreiher": "https://en.wikipedia.org/wiki/Medium_egret",
+"seidenreiher": "https://en.wikipedia.org/wiki/Little_egret",
+"glockenreiher": "https://en.wikipedia.org/wiki/Black_heron",
+"mangrovereiher": "https://en.wikipedia.org/wiki/Striated_heron",
+"nachtreiher": "https://en.wikipedia.org/wiki/Black-crowned_night_heron",
+"rotbauchreiher": "https://en.wikipedia.org/wiki/Rufous-bellied_heron",
+"sattelstorch": "https://en.wikipedia.org/wiki/Saddle-billed_stork",
+"nimmersatt": "https://en.wikipedia.org/wiki/Yellow-billed_stork",
+"wollhalsstorch": "https://en.wikipedia.org/wiki/African_woolly-necked_stork",
+"abdimstorch": "https://en.wikipedia.org/wiki/Abdim%27s_stork",
+"heiligeribis": "https://en.wikipedia.org/wiki/African_sacred_ibis",
+"hagedasch": "https://en.wikipedia.org/wiki/Hadada_ibis",
+"sichler": "https://en.wikipedia.org/wiki/Glossy_ibis",
+"loeffler": "https://en.wikipedia.org/wiki/African_spoonbill",
+"kormoran": "https://en.wikipedia.org/wiki/White-breasted_cormorant",
+"schlangenhalsvogel": "https://en.wikipedia.org/wiki/African_darter",
+"ohrengeier": "https://en.wikipedia.org/wiki/Lappet-faced_vulture",
+"sperbergeier": "https://en.wikipedia.org/wiki/R%C3%BCppell%27s_vulture",
+"kappengeier": "https://en.wikipedia.org/wiki/Hooded_vulture",
+"raubadler": "https://en.wikipedia.org/wiki/Tawny_eagle",
+"schopfadler": "https://en.wikipedia.org/wiki/Long-crested_eagle",
+"schlangenadler": "https://en.wikipedia.org/wiki/Black-chested_snake_eagle",
+"augurbussard": "https://en.wikipedia.org/wiki/Augur_buzzard",
+"schwarzmilan": "https://en.wikipedia.org/wiki/Black_kite",
+"gleitaar": "https://en.wikipedia.org/wiki/Black-winged_kite",
+"singhabicht": "https://en.wikipedia.org/wiki/Eastern_chanting_goshawk",
+"milchuhu": "https://en.wikipedia.org/wiki/Verreaux%27s_eagle-owl",
+"perlkauz": "https://en.wikipedia.org/wiki/Pearl-spotted_owlet",
+"frankolin": "https://en.wikipedia.org/wiki/Yellow-necked_spurfowl",
+"geierperlhuhn": "https://en.wikipedia.org/wiki/Vulturine_guinea_fowl",
+"schwarzbauchtrappe": "https://en.wikipedia.org/wiki/Black-bellied_bustard",
+"kronenkiebitz": "https://en.wikipedia.org/wiki/Crowned_lapwing",
+"waffenkiebitz": "https://en.wikipedia.org/wiki/Blacksmith_lapwing",
+"sporngans": "https://en.wikipedia.org/wiki/Spur-winged_goose",
+"pfeifgans": "https://en.wikipedia.org/wiki/White-faced_whistling_duck",
+"laermvogel": "https://en.wikipedia.org/wiki/White-bellied_go-away-bird",
+"turako": "https://en.wikipedia.org/wiki/Schalow%27s_turaco",
+"rotschnabeltoko": "https://en.wikipedia.org/wiki/Red-billed_hornbill",
+"bienenfresser": "https://en.wikipedia.org/wiki/Little_bee-eater",
+"malachiteisvogel": "https://en.wikipedia.org/wiki/Malachite_kingfisher",
+"wiedehopf": "https://en.wikipedia.org/wiki/Hoopoe",
+"baumhopf": "https://en.wikipedia.org/wiki/Green_wood_hoopoe",
+"mausvogel": "https://en.wikipedia.org/wiki/Speckled_mousebird",
+"bartvogel": "https://en.wikipedia.org/wiki/D%27Arnaud%27s_barbet",
+"nektarvogel": "https://en.wikipedia.org/wiki/Variable_sunbird",
+"webervogel": "https://en.wikipedia.org/wiki/Speke%27s_weaver",
+"weisskopfbueffelweber": "https://en.wikipedia.org/wiki/White-headed_buffalo_weaver",
+"bueffelweber": "https://en.wikipedia.org/wiki/Red-billed_buffalo_weaver",
+"witwenvogel": "https://en.wikipedia.org/wiki/Long-tailed_widowbird",
+"taube": "https://en.wikipedia.org/wiki/Ring-necked_dove",
+"papagei": "https://en.wikipedia.org/wiki/Meyer%27s_parrot",
+"schwalbe": "https://en.wikipedia.org/wiki/Barn_swallow",
+"frosch": "https://en.wikipedia.org/wiki/Frog",
+"mistkaefer": "https://en.wikipedia.org/wiki/Dung_beetle",
+"tausendfuessler": "https://en.wikipedia.org/wiki/Archispirostreptus_gigas",
+"skorpion": "https://en.wikipedia.org/wiki/Scorpion",
+"spinne": "https://en.wikipedia.org/wiki/Spider",
+"schmetterling": "https://en.wikipedia.org/wiki/Butterfly",
+"termiten": "https://en.wikipedia.org/wiki/Termite",
+"ameisen": "https://en.wikipedia.org/wiki/Dorylus",
+"tsetse": "https://en.wikipedia.org/wiki/Tsetse_fly",
+"gottesanbeterin": "https://en.wikipedia.org/wiki/Mantis",
+"heuschrecke": "https://en.wikipedia.org/wiki/Grasshopper",
+"schnecke": "https://en.wikipedia.org/wiki/Lissachatina_fulica",
+"fisch": "https://en.wikipedia.org/wiki/Nile_tilapia"
+};
+try{ localStorage.removeItem('safari_ext_v1'); localStorage.removeItem('safari_ext_v2'); }catch(e){}
+let EXT = JSON.parse(localStorage.getItem('safari_ext_v3')||'[]');
+let SPECIES = [], server = {counts:{},first:{},custom:[],log:[]};
+let pending = JSON.parse(localStorage.getItem('safari_pending') || '[]');
+let cat = 'all', park = defaultPark();
+
+function defaultPark(){
+  const saved = sessionStorage.getItem('safari_park'); if (saved) return saved;
+  const d = new Date(), day = d.getDate(), m = d.getMonth()+1;
+  if (m===12 && (day===13 || day===14 || (day===15 && d.getHours()<9))) return 'Masai Mara';
+  if (m===12 && day>=15 && day<=17) return 'Amboseli';
+  return 'Masai Mara';
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// local view = server state + pending ops applied on top
+function view(){
+  const v = {counts:{...server.counts}, first:{...server.first}, custom:[...server.custom], log:[...server.log]};
+  for (const op of pending){
+    if (op.type==='custom'){ if(!v.custom.some(c=>c.id===op.id)) v.custom.push({id:op.id,de:op.de,en:'',emoji:op.emoji,cat:'eigene',pts:3}); continue; }
+    const c = Math.max(0,(v.counts[op.id]||0)+op.delta); v.counts[op.id]=c;
+    if (op.delta>0 && !v.first[op.id]) v.first[op.id]={t:op.t,park:op.park};
+    if (c===0) delete v.first[op.id];
+    v.log.push({id:op.id,d:op.delta,t:op.t,park:op.park});
+  }
+  return v;
+}
+const all = v => SPECIES.concat(v.custom.map(c=>({...c,wo:'B'})), EXT.filter(e => (v.counts[e.id]||0) > 0));
+const allSearch = v => SPECIES.concat(v.custom.map(c=>({...c,wo:'B'})), EXT);
+
+function render(){
+  const v = view(), sp = all(v);
+  const seen = sp.filter(s => (v.counts[s.id]||0) > 0);
+  document.getElementById('sArten').textContent = seen.length + '/' + (SPECIES.length + v.custom.length);
+  document.getElementById('sPunkte').textContent = seen.reduce((a,s)=>a+s.pts,0);
+  document.getElementById('sTiere').textContent = Object.values(v.counts).reduce((a,b)=>a+b,0);
+  document.getElementById('bar').style.width = (100*seen.length/Math.max(1,sp.length)) + '%';
+
+  const b5 = sp.filter(s=>s.big5);
+  document.getElementById('b5c').textContent = b5.filter(s=>v.counts[s.id]>0).length + '/5';
+  document.getElementById('big5').innerHTML = b5.map(s =>
+    `<div class="b5 ${v.counts[s.id]>0?'on':''}"><div class="e">${s.emoji}</div><div class="n">${esc(({loewe:'Löwe',leopard:'Leopard',elefant:'Elefant',bueffel:'Büffel',nashorn:'Nashorn'})[s.id]||s.de)}</div></div>`).join('');
+
+  document.getElementById('park').innerHTML = PARKS.map(([p]) =>
+    `<button class="pill ${p===park?'on':''}" data-park="${p}">📍 ${p}</button>`).join('');
+  document.getElementById('cats').innerHTML = CATS.map(([k,l]) => {
+    const list = sp.filter(s => k==='all' || (k==='big5' ? s.big5 : s.cat===k));
+    if (k==='eigene' && !list.length) return '';
+    const n = list.filter(s=>v.counts[s.id]>0).length;
+    return `<button class="pill ${k===cat?'on':''}" data-cat="${k}">${l} <span style="opacity:.6">${n}/${list.length}</span></button>`;
+  }).join('');
+
+  const q = norm(document.getElementById('q').value.trim());
+  const f = document.getElementById('filter').value;
+  const pc = PARKS.find(p=>p[0]===park)[1];
+  const pool = q ? allSearch(v) : sp;
+  const pick = loose => pool.filter(s =>
+    (q || cat==='all' || (cat==='big5' ? s.big5 : s.cat===cat)) &&
+    (!q || matches(s, q, loose)) &&
+    (q || f==='all' || (f==='seen' ? v.counts[s.id]>0 : f==='open' ? !(v.counts[s.id]>0) : (s.wo==='B'||s.wo===pc||pc==='N')))
+  );
+  let list = pick(false);
+  if (q && !list.length) list = pick(true);
+  if (q) {
+    const rank = s => { const w = norm(s.de+' '+s.en+' '+(s.kw||'')).split(/ +/);
+      return w.includes(q) ? 0 : w.some(x=>x.startsWith(q)) ? 1 : 2; };
+    list = list.map((s,i)=>[rank(s),i,s]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  }
+  document.getElementById('grid').innerHTML = list.length ? list.map(s => {
+    const c = v.counts[s.id]||0, fi = v.first[s.id];
+    const when = fi ? '· ✓ ' + fmtDay(fi.t) : '';
+    return `<div class="card ${c?'seen':''}" data-id="${s.id}">
+      <div class="e">${s.emoji}</div>
+      <div class="nm"><div class="de">${esc(s.de)}${s.ext?' <span style="font-size:10px;color:var(--muted);font-weight:600">· Kenia-Liste</span>':''}</div><div class="en">${esc(s.en||'')}${when?' <span class="first">'+when+'</span>':''}</div></div>
+      ${(CREDITS[s.id]||(s.wt&&!s.noimg))?`<button class="foto" data-foto="${s.id}">📷</button>`:''}
+      <span class="pts r${s.pts}">${s.pts}P</span>
+      <button class="minus" data-minus="${s.id}">−</button>
+      <span class="cnt">${c}</span>
+    </div>`;
+  }).join('') : (q ? `<div class="empty">Nichts gefunden für „${esc(document.getElementById('q').value.trim())}".<br><br><button class="pill on" id="addFromSearch">+ Als eigenes Tier eintragen</button></div>`
+                 : '<div class="empty">Keine Tiere in dieser Auswahl.</div>');
+  const fs = document.getElementById('addFromSearch');
+  if (fs) fs.onclick = e => { e.stopPropagation(); document.getElementById('newName').value = document.getElementById('q').value.trim(); document.getElementById('q').value=''; document.getElementById('addBtn').click(); };
+
+  renderLog(v, sp);
+  const sy = document.getElementById('sync');
+  if (pending.length){ sy.style.display='block'; sy.textContent = '⏳ ' + pending.length + ' noch nicht synchronisiert (offline?)'; }
+  else sy.style.display='none';
+}
+
+
+// search: German, English, Swahili, umbrella terms ("antilope", "katze", "adler"), tolerant of typos
+function norm(t){ return String(t||'').toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' '); }
+function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; const d=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; }
+// how a word sounds, so names typed by ear still match: "heartbiest" = "hartebeest"
+function snd(w){ return w.replace(/ph/g,'f').replace(/th/g,'t').replace(/ck/g,'k').replace(/c(?=[aou])/g,'k').replace(/z/g,'s')
+  .replace(/[aeiouy]+/g,'a').replace(/h(?!$)/g,'').replace(/(.)\1+/g,'$1').replace(/^h/,''); }
+function matches(s, q, loose){
+  const hay = norm(s.de+' '+s.en+' '+(s.kw||''));
+  if (hay.includes(q)) return true;
+  const words = hay.split(/ +/).filter(Boolean);
+  const qs = q.split(/ +/).filter(Boolean);
+  if (loose) return qs.every(w => w.length>=4 && words.some(h => { const a=snd(w), b=snd(h); return b.startsWith(a) || lev(a,b.slice(0,a.length+1))<=(a.length>=6?2:1); }));
+  return q.split(/ +/).filter(Boolean).every(w => words.some(h => h.includes(w) ||
+    (w.length>=4 && lev(w, h.slice(0, w.length+1))<= (w.length>=7?2:1)) || (w.length>=4 && lev(w,h)<=(w.length>=7?2:1))));
+}
+
+function fmtDay(t){ const d=new Date(t); return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',timeZone:'Africa/Nairobi'}); }
+function fmtTime(t){ return new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}); }
+
+function renderLog(v, sp){
+  const byId = Object.fromEntries(sp.map(s=>[s.id,s]));
+  const firsts = new Set();
+  const seenSoFar = new Set();
+  const log = [...v.log].sort((a,b)=>a.t<b.t?-1:1);
+  const items = log.map(e => { let isNew=false; if(e.d>0 && !seenSoFar.has(e.id)){seenSoFar.add(e.id);isNew=true;} if(e.d<0) {} return {...e,isNew}; }).reverse();
+  if (!items.length){ document.getElementById('vLog').innerHTML = '<div class="empty">Noch keine Sichtungen. Ab in den Land Cruiser! 🚙</div>'; return; }
+  let html='', day='';
+  for (const e of items){
+    const s = byId[e.id] || {emoji:'🐾',de:e.id};
+    const dd = new Date(e.t).toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',timeZone:'Africa/Nairobi'});
+    if (dd!==day){ day=dd; html += `<h3>${dd}</h3>`; }
+    html += `<div class="li ${e.d<0?'neg':''}"><span class="e">${s.emoji}</span><span>${e.d<0?'− ':''}${esc(s.de)}${e.isNew?'<span class="new">NEU</span>':''}</span><span class="t">${fmtTime(e.t)}<br>${esc(e.park||'')}</span></div>`;
+  }
+  document.getElementById('vLog').innerHTML = html;
+}
+
+function savePending(){ localStorage.setItem('safari_pending', JSON.stringify(pending)); }
+
+function tap(id, delta, el){
+  const before = view().counts[id]||0;
+  if (delta<0 && before===0) return;
+  pending.push({op_id:uid(), id, delta, t:new Date().toISOString(), park});
+  savePending();
+  if (navigator.vibrate) navigator.vibrate(delta>0?15:8);
+  render();
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  if (card && delta>0){ const p=document.createElement('div'); p.className='pop'; p.textContent='+1'; card.appendChild(p); setTimeout(()=>p.remove(),800); }
+  if (delta>0 && before===0){
+    const s = all(view()).find(x=>x.id===id);
+    toast(`${s.emoji} Neu: ${s.de}!`, `+${s.pts} Punkte` + (s.big5?' · Big Five!':'') + (s.pts>=10?' · Glücksfall!':''));
+    confetti(s.pts>=5 || s.big5 ? 70 : 25);
+    const b5 = SPECIES.filter(x=>x.big5); const v=view();
+    if (s.big5 && b5.every(x=>v.counts[x.id]>0)) setTimeout(()=>{toast('🏆 Big Five komplett!','Alle fünf gesehen'); confetti(160);},1800);
+  }
+  flush();
+}
+
+let tt;
+function toast(a,b){ const t=document.getElementById('toast'); t.innerHTML=esc(a)+(b?`<small>${esc(b)}</small>`:''); t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2600); }
+function confetti(n){
+  const cols=['#f2b544','#e8742c','#8fbf5a','#f3e3c3','#d9574a'];
+  for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='conf';
+    c.style.left=Math.random()*100+'vw'; c.style.background=cols[i%cols.length];
+    c.style.animationDelay=(Math.random()*.5)+'s'; c.style.animationDuration=(1.2+Math.random())+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),2800); }
+}
+
+
+// --- static mode: no server, the phone keeps the tally; seed.json is the handover state ---
+function applyOps(st, ops){
+  for (const op of ops){
+    if (op.type==='custom'){ if(!st.custom.some(c=>c.id===op.id)) st.custom.push({id:op.id,de:op.de,en:'',emoji:op.emoji||'🐾',cat:'eigene',pts:3}); continue; }
+    const d = op.delta>0?1:-1, c = Math.max(0,(st.counts[op.id]||0)+d); st.counts[op.id]=c;
+    if (d>0 && !st.first[op.id]) st.first[op.id]={t:op.t,park:op.park||''};
+    if (c===0) delete st.first[op.id];
+    st.log.push({id:op.id,d,t:op.t,park:op.park||''});
+  }
+  st.log = st.log.slice(-1000); return st;
+}
+function saveLocal(){ localStorage.setItem('safari_local', JSON.stringify(server)); }
+async function flush(){
+  if (!pending.length) return;
+  server = applyOps(server, pending); pending = []; savePending(); saveLocal();
+  localStorage.setItem('safari_dirty','1'); render();
+}
+async function loadSpecies(){}
+async function loadExt(){
+  if (EXT.length) return;
+  try{ const r = await fetch(BASE+'species-ext.json?v=3'); const d = await r.json();
+    if (d.length){ EXT = d; try{ localStorage.setItem('safari_ext_v3', JSON.stringify(d)); }catch(e){} render(); } }catch(e){}
+}
+async function checkSeed(){
+  try{
+    const r = await fetch(BASE+'seed.json',{cache:'no-store'}); if(!r.ok) return; const seed = await r.json();
+    const have = +(localStorage.getItem('safari_seed_v')||0);
+    if (seed.v <= have) return;
+    const adopt = () => { server = {counts:seed.counts,first:seed.first,custom:seed.custom,log:seed.log}; pending=[]; savePending(); saveLocal();
+      localStorage.setItem('safari_seed_v', String(seed.v)); localStorage.removeItem('safari_dirty'); render(); toast('Stand übernommen', seed.label||''); };
+    if (!localStorage.getItem('safari_dirty') || !have) { adopt(); return; }
+    if (confirm('Es gibt einen neuen Übergabe-Stand ('+(seed.label||'')+'). Übernehmen? Eure Zählungen auf diesem Handy seit der letzten Übergabe werden dann ersetzt.')) adopt();
+    else localStorage.setItem('safari_seed_v', String(seed.v));
+  }catch(e){}
+}
+async function pull(){ loadExt(); }
+
+document.addEventListener('click', e => {
+  const fo = e.target.closest('[data-foto]'); if (fo){ e.stopPropagation(); openFoto(fo.dataset.foto); return; }
+  const m = e.target.closest('[data-minus]'); if (m){ e.stopPropagation(); tap(m.dataset.minus,-1); return; }
+  const c = e.target.closest('.card'); if (c){ tap(c.dataset.id, 1, c); return; }
+  const k = e.target.closest('[data-cat]'); if (k){ cat=k.dataset.cat; render(); return; }
+  const p = e.target.closest('[data-park]'); if (p){ park=p.dataset.park; sessionStorage.setItem('safari_park',park); render(); return; }
+  const n = e.target.closest('nav button'); if (n){
+    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===n));
+    ['vList','vLog'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==n.dataset.v));
+    window.scrollTo(0,0);
+  }
+});
+let modalId=null;
+function openFoto(id){
+  const s = allSearch(view()).find(x=>x.id===id); if(!s) return;
+  modalId=id;
+  const img=document.getElementById('mImg'); img.removeAttribute('src'); img.src=BASE+'img/'+id+'.jpg';
+  document.getElementById('mTitle').textContent=s.emoji+' '+s.de;
+  document.getElementById('mSub').textContent=(s.en||'')+' · '+s.pts+' Punkte · bisher '+(view().counts[id]||0)+'× gesehen';
+  document.getElementById('mWiki').href=CREDITS[id]||(s.wt?'https://en.wikipedia.org/wiki/'+encodeURIComponent(s.wt.replace(/ /g,'_')):'#');
+  img.onerror=()=>{ img.removeAttribute('src'); img.alt='Kein Foto verfügbar'; };
+  document.getElementById('modal').classList.remove('hide');
+}
+function closeFoto(){ document.getElementById('modal').classList.add('hide'); modalId=null; }
+document.getElementById('mClose').addEventListener('click', e=>{e.stopPropagation(); closeFoto();});
+document.getElementById('mSeen').addEventListener('click', e=>{e.stopPropagation(); const id=modalId; closeFoto(); if(id) tap(id,1);});
+document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal' || e.target.id==='mImg') closeFoto(); e.stopPropagation(); });
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('filter').addEventListener('change', render);
+document.getElementById('addBtn').addEventListener('click', () => {
+  const inp = document.getElementById('newName'); const name = inp.value.trim(); if (!name) return;
+  const id = 'x_' + name.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,40);
+  pending.push({op_id:uid(), type:'custom', id, de:name, emoji:'🐾', t:new Date().toISOString()});
+  pending.push({op_id:uid(), id, delta:1, t:new Date().toISOString(), park});
+  savePending(); inp.value=''; cat='eigene'; render();
+  toast('🐾 Neu: '+name+'!','+3 Punkte'); confetti(25); flush();
+});
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSeed(); });
+
+(async () => {
+  SPECIES = INLINE_SPECIES;
+  if (!SPECIES.length) SPECIES = JSON.parse(localStorage.getItem('safari_species')||'[]');
+  if (SPECIES.length) localStorage.setItem('safari_species',JSON.stringify(SPECIES));
+  await loadSpecies();
+  server = JSON.parse(localStorage.getItem('safari_local') || 'null') || server;
+  if (pending.length) await flush();
+  render(); pull(); checkSeed();
+})();
+</script>
+</body>
+</html>
