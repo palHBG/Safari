@@ -1404,7 +1404,7 @@ const INLINE_SPECIES = [
 "en": "Steppe eagle",
 "emoji": "🦅",
 "cat": "vogel",
-"pts": 1,
+"pts": 3,
 "big5": false,
 "wo": "B",
 "kw": "adler eagle greifvogel raptor tai zugvogel wintergast migrant"
@@ -1569,7 +1569,7 @@ const INLINE_SPECIES = [
 "en": "Flamingo",
 "emoji": "🦩",
 "cat": "vogel",
-"pts": 1,
+"pts": 3,
 "big5": false,
 "wo": "A",
 "kw": "heroe vogel bird"
@@ -2821,8 +2821,8 @@ const CREDITS = {
 "schnecke": "https://en.wikipedia.org/wiki/Lissachatina_fulica",
 "fisch": "https://en.wikipedia.org/wiki/Nile_tilapia"
 };
-try{ localStorage.removeItem('safari_ext_v1'); localStorage.removeItem('safari_ext_v2'); }catch(e){}
-let EXT = JSON.parse(localStorage.getItem('safari_ext_v3')||'[]');
+try{ localStorage.removeItem('safari_ext_v1'); localStorage.removeItem('safari_ext_v2'); localStorage.removeItem('safari_ext_v3'); }catch(e){}
+let EXT = JSON.parse(localStorage.getItem('safari_ext_v4')||'[]');
 let SPECIES = [], server = {counts:{},first:{},custom:[],log:[]};
 let pending = JSON.parse(localStorage.getItem('safari_pending') || '[]');
 let cat = 'all', park = defaultPark();
@@ -3002,8 +3002,8 @@ async function flush(){
 async function loadSpecies(){}
 async function loadExt(){
   if (EXT.length) return;
-  try{ const r = await fetch(BASE+'species-ext.json?v=3'); const d = await r.json();
-    if (d.length){ EXT = d; try{ localStorage.setItem('safari_ext_v3', JSON.stringify(d)); }catch(e){} render(); } }catch(e){}
+  try{ const r = await fetch(BASE+'species-ext.json?v=4'); const d = await r.json();
+    if (d.length){ EXT = d; try{ localStorage.setItem('safari_ext_v4', JSON.stringify(d)); }catch(e){} render(); } }catch(e){}
 }
 async function checkSeed(){
   try{
