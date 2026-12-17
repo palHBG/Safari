@@ -116,7 +116,7 @@ nav button.on{color:var(--gold)}
 <header>
   <div class="sun"></div>
   <h1>Safari Strichliste</h1>
-  <div class="sub">Kenia · Masai Mara &amp; Amboseli · Dezember 2026</div>
+  <div class="sub">Kenia · Masai Mara, Amboseli &amp; Tsavo East · Dezember 2026</div>
   <svg class="acacia" viewBox="0 0 400 70" preserveAspectRatio="none">
     <path fill="#1c140c" d="M0 58 Q100 50 200 56 T400 52 V70 H0Z"/>
     <g fill="#1c140c">
@@ -180,7 +180,7 @@ const CATS = [
   ['all','Alle'],['big5','Big Five'],['raub','Raubtiere'],['huf','Huftiere & Co'],
   ['prim','Affen'],['klein','Kleinsäuger'],['rept','Reptilien'],['vogel','Vögel'],['sonst','Insekten & Co'],['eigene','Eigene']
 ];
-const PARKS = [['Masai Mara','M'],['Amboseli','A'],['Nairobi','N']];
+const PARKS = [['Masai Mara','M'],['Amboseli','A'],['Tsavo East','T']];
 const INLINE_SPECIES = [
 {
 "id": "loewe",
@@ -642,7 +642,8 @@ const INLINE_SPECIES = [
 "pts": 3,
 "big5": false,
 "wo": "A",
-"kw": "swala twiga gazelle antilope antelope bock buck"
+"kw": "swala twiga gazelle antilope antelope bock buck",
+"ts": true
 },
 {
 "id": "oribi",
@@ -752,7 +753,8 @@ const INLINE_SPECIES = [
 "pts": 3,
 "big5": false,
 "wo": "A",
-"kw": "choroa antilope antelope bock buck"
+"kw": "choroa antilope antelope bock buck tsavo",
+"ts": true
 },
 {
 "id": "beisaoryx",
@@ -763,7 +765,8 @@ const INLINE_SPECIES = [
 "pts": 10,
 "big5": false,
 "wo": "K",
-"kw": "choroa antilope antelope bock buck"
+"kw": "choroa antilope antelope bock buck",
+"ts": true
 },
 {
 "id": "steinboeckchen",
@@ -785,7 +788,8 @@ const INLINE_SPECIES = [
 "pts": 10,
 "big5": false,
 "wo": "A",
-"kw": "tandala ndogo antilope antelope bock buck"
+"kw": "tandala ndogo antilope antelope bock buck",
+"ts": true
 },
 {
 "id": "grosskudu",
@@ -796,7 +800,8 @@ const INLINE_SPECIES = [
 "pts": 10,
 "big5": false,
 "wo": "K",
-"kw": "tandala mkubwa antilope antelope bock buck"
+"kw": "tandala mkubwa antilope antelope bock buck",
+"ts": true
 },
 {
 "id": "rappenantilope",
@@ -840,7 +845,8 @@ const INLINE_SPECIES = [
 "pts": 10,
 "big5": false,
 "wo": "K",
-"kw": "hirola antilope antelope bock buck hunter's hartebeest"
+"kw": "hirola antilope antelope bock buck hunter's hartebeest",
+"ts": true
 },
 {
 "id": "suni",
@@ -1665,7 +1671,8 @@ const INLINE_SPECIES = [
 "pts": 3,
 "big5": false,
 "wo": "A",
-"kw": "star starling glanzstar blau gelb gold"
+"kw": "star starling glanzstar blau gelb gold",
+"ts": true
 },
 {
 "id": "amethystglanzstar",
@@ -2201,10 +2208,11 @@ const INLINE_SPECIES = [
 "en": "Vulturine guineafowl",
 "emoji": "🐓",
 "cat": "vogel",
-"pts": 10,
+"pts": 3,
 "big5": false,
 "wo": "K",
-"kw": "perlhuhn guineafowl kanga"
+"kw": "perlhuhn guineafowl kanga",
+"ts": true
 },
 {
 "id": "schwarzbauchtrappe",
@@ -2820,11 +2828,11 @@ let pending = JSON.parse(localStorage.getItem('safari_pending') || '[]');
 let cat = 'all', park = defaultPark();
 
 function defaultPark(){
-  const saved = sessionStorage.getItem('safari_park'); if (saved) return saved;
+  const saved = localStorage.getItem('safari_park2'); if (saved && saved!=='Nairobi') return saved;
   const d = new Date(), day = d.getDate(), m = d.getMonth()+1;
   if (m===12 && (day===13 || day===14 || (day===15 && d.getHours()<9))) return 'Masai Mara';
   if (m===12 && day>=15 && day<=17) return 'Amboseli';
-  return 'Masai Mara';
+  return 'Tsavo East';
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2873,7 +2881,7 @@ function render(){
   const pick = loose => pool.filter(s =>
     (q || cat==='all' || (cat==='big5' ? s.big5 : s.cat===cat)) &&
     (!q || matches(s, q, loose)) &&
-    (q || f==='all' || (f==='seen' ? v.counts[s.id]>0 : f==='open' ? !(v.counts[s.id]>0) : (s.wo==='B'||s.wo===pc||pc==='N')))
+    (q || f==='all' || (f==='seen' ? v.counts[s.id]>0 : f==='open' ? !(v.counts[s.id]>0) : (s.wo==='B'||s.wo===pc||(pc==='T'&&(s.wo==='A'||s.ts)))))
   );
   let list = pick(false);
   if (q && !list.length) list = pick(true);
@@ -3016,7 +3024,7 @@ document.addEventListener('click', e => {
   const m = e.target.closest('[data-minus]'); if (m){ e.stopPropagation(); tap(m.dataset.minus,-1); return; }
   const c = e.target.closest('.card'); if (c){ tap(c.dataset.id, 1, c); return; }
   const k = e.target.closest('[data-cat]'); if (k){ cat=k.dataset.cat; render(); return; }
-  const p = e.target.closest('[data-park]'); if (p){ park=p.dataset.park; sessionStorage.setItem('safari_park',park); render(); return; }
+  const p = e.target.closest('[data-park]'); if (p){ park=p.dataset.park; localStorage.setItem('safari_park2',park); render(); return; }
   const n = e.target.closest('nav button'); if (n){
     document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===n));
     ['vList','vLog'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==n.dataset.v));
